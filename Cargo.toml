@@ -1,0 +1,18 @@
+[package]
+name = "floonet-mixexit"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Scoped Nym exit bundled with a Floonet relay: pipes accepted mixnet streams to ONE fixed upstream (never arbitrary targets)."
+
+## Path dep into the local nym checkout (branch goblin, pinned rev — same
+## checkout the goblin wallet path-depends on, so both ends speak the same
+## MixnetStream protocol).
+[dependencies]
+nym-sdk = { path = "../nym/sdk/rust/nym-sdk" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "signal"] }
+## Only to surface nym-sdk's tracing logs (RUST_LOG-style filtering).
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+strip = true

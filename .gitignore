@@ -1,0 +1,4 @@
+/target
+Cargo.lock
+mixexit-data/
+nym_address.txt
