@@ -55,7 +55,7 @@ ENVIRONMENT:
                            the nym address is also written to
                            <dir>/nym_address.txt   [default: ./mixexit-data]
     FLOONET_EXIT_UPSTREAM  fixed host:port every stream is piped to
-                           [default: relay.goblin.st:443]
+                           [default: relay.floonet.dev:443]
     RUST_LOG               nym-sdk log filter                [default: warn]
 ";
 
@@ -68,7 +68,7 @@ fn data_dir() -> PathBuf {
 
 /// The ONE upstream every stream is piped to (`FLOONET_EXIT_UPSTREAM`).
 fn upstream() -> String {
-	std::env::var("FLOONET_EXIT_UPSTREAM").unwrap_or_else(|_| "relay.goblin.st:443".to_string())
+	std::env::var("FLOONET_EXIT_UPSTREAM").unwrap_or_else(|_| "relay.floonet.dev:443".to_string())
 }
 
 #[tokio::main]
